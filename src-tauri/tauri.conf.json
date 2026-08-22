@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Traffic Agent",
+  "version": "0.1.0",
+  "identifier": "cn.traffic.agent.desktop",
+  "build": {
+    "beforeDevCommand": "cmd /C \"set VITE_DESKTOP_API_BASE_URL=http://127.0.0.1:18765/api&& set VITE_DESKTOP_STATIC_BASE_URL=http://127.0.0.1:18765&& npm --prefix ../frontend run dev\"",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "cmd /C \"set VITE_DESKTOP_API_BASE_URL=http://127.0.0.1:18765/api&& set VITE_DESKTOP_STATIC_BASE_URL=http://127.0.0.1:18765&& npm --prefix ../frontend run build\"",
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "交通治理决策智能体",
+        "width": 1280,
+        "height": 820,
+        "resizable": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "externalBin": [
+      "binaries/backend"
+    ]
+  }
+}

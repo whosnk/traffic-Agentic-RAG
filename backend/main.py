@@ -11,11 +11,11 @@ from app.core.config import settings
 
 app = FastAPI(title=settings.PROJECT_NAME)
 
-UPLOAD_DIR = "data/uploads/avatars"
+UPLOAD_DIR = settings.AVATAR_DIR
 if not os.path.exists(UPLOAD_DIR):
     os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-app.mount("/static", StaticFiles(directory="data/uploads"), name="static")
+app.mount("/static", StaticFiles(directory=settings.UPLOAD_DIR), name="static")
 
 # --- 1. 配置跨域 ---
 origins = [
@@ -50,4 +50,9 @@ app.include_router(admin.router, prefix="/api/v1/admin", tags=["后台管理"])
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run(
+        "main:app",
+        host=settings.BACKEND_HOST,
+        port=settings.BACKEND_PORT,
+        reload=not settings.TRAFFIC_AGENT_DESKTOP
+    )

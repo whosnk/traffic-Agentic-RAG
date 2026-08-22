@@ -146,7 +146,7 @@ class RAGService:
                                        openai_api_base=llm_base_url, temperature=0.5)
 
         # 使用常量替换硬编码索引路径
-        self.index_path = os.path.abspath(os.path.join(settings.BASE_DIR, SystemConfig.FAISS_INDEX_DIR))
+        self.index_path = settings.FAISS_INDEX_DIR_ABS
         self.vector_db = None
         if os.path.exists(os.path.join(self.index_path, "index.faiss")):
             self.vector_db = FAISS.load_local(self.index_path, self.custom_embeddings,
@@ -291,7 +291,7 @@ class RAGService:
     def ingest_knowledge(self, file_upload_object, filename: str) -> list:
         print(f"\n🚀 [知识入库] 接收文件: {filename}")
         # 使用常量替换硬编码路径
-        upload_path = os.path.join(settings.BASE_DIR, SystemConfig.UPLOAD_DIR)
+        upload_path = settings.UPLOAD_DIR
         os.makedirs(upload_path, exist_ok=True)
         file_save_path = os.path.join(upload_path, filename)
 

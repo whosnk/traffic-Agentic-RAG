@@ -173,7 +173,7 @@ async def upload_avatar(
         raise HTTPException(status_code=400, detail=f"仅支持 {allowed_exts} 图片格式")
 
     # 保存目录: data/uploads/avatars
-    avatar_dir = os.path.join(settings.BASE_DIR, "data", "uploads", "avatars")
+    avatar_dir = settings.AVATAR_DIR
     os.makedirs(avatar_dir, exist_ok=True)
 
     # 命名文件 (用 user_id 防止重名覆盖)
@@ -241,7 +241,7 @@ async def upload_knowledge_file(
 
     try:
         # 1. 快速保存物理文件到本地
-        upload_path = os.path.join(settings.BASE_DIR, "data", "uploads")
+        upload_path = settings.UPLOAD_DIR
         os.makedirs(upload_path, exist_ok=True)
         file_save_path = os.path.join(upload_path, file.filename)
 

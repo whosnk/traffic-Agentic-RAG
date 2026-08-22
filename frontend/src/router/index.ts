@@ -8,6 +8,7 @@ import Landing from '../views/Landing.vue';
 import Quiz from '../views/Quiz.vue'; 
 import AiSettings from '../views/AiSettings.vue';
 import EmbedReport from '../views/EmbedReport.vue';
+import SouthStation from '../views/SouthStation.vue';
 const routes = [
   { 
     path: '/', 
@@ -31,6 +32,12 @@ const routes = [
     path: '/profile', 
     name: 'Profile', 
     component: Profile,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/south-station',
+    name: 'SouthStation',
+    component: SouthStation,
     meta: { requiresAuth: true }
   },
    { 

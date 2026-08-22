@@ -24,11 +24,11 @@
         </div>
 
         <!-- 2. 城市拥堵体检 -->
-        <div class="nav-card" @click="$router.push('/chat')">
+        <div class="nav-card" @click="$router.push('/south-station')">
           <div class="card-icon graph-icon"><el-icon><Share /></el-icon></div>
           <div class="card-body">
             <h3>城市拥堵体检</h3>
-            <p>面向区域路网运行状态生成体检报告与重点问题识别</p>
+            <p>面向枢纽周边交通运行状态，展示拥堵诊断与仿真推演</p>
           </div>
           <el-icon class="arrow"><ArrowRight /></el-icon>
         </div>

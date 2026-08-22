@@ -68,13 +68,21 @@ class AIModelConstants:
     CHUNK_OVERLAP = 200
 
 
+class ChatConstants:
+    """对话链路常量（语义缓存与指标已迁移至 SQLite，见 local_cache.py）"""
+    MAX_HISTORY_MESSAGES = 8          # 上下文携带的历史消息条数
+    CACHE_SIM_THRESHOLD = 0.96        # 语义缓存命中的余弦相似度阈值
+    METRIC_TOTAL_QUERIES = "total_queries"
+    METRIC_CACHE_HITS = "cache_hits"
+
+
 class RedisKeys:
-    """Redis 缓存键名常量"""
+    """旧 RAGService 兼容键名；新对话链路优先使用 ChatConstants。"""
     CHAT_HISTORY = "chat_history:{session_id}"
     METRICS_TOTAL_QUERIES = "metrics:total_queries"
     METRICS_CACHE_HITS = "metrics:cache_hits"
     HISTORY_EXPIRE_SECONDS = 3600
-    MAX_HISTORY_LENGTH = 8  # 历史记录保留的最大条数
+    MAX_HISTORY_LENGTH = ChatConstants.MAX_HISTORY_MESSAGES
 
 class QuizConstants:
     """题库生成配置常量"""
